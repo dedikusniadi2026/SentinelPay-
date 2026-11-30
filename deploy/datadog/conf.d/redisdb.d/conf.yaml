@@ -1,0 +1,9 @@
+﻿init_config:
+
+instances:
+  - host: redis
+    port: 6379
+    password: "%%env_REDIS_PASSWORD%%"
+    tags:
+      - env:development
+      - service:sentinelpay-redis

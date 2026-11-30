@@ -1,0 +1,478 @@
+@import "tailwindcss";
+
+/* Black & Gold — dark palette (default) */
+:root {
+  /* Core surfaces */
+  --black-page: #0c0c0b;
+  --black-card: #141413;
+  --black-card-hover: #1a1a19;
+  --black-elevated: #1e1e1d;
+  --border-subtle: #232321;
+
+  /* Gold scale */
+  --gold-bright: #e8c87a;
+  --gold-primary: #d4af6a;
+  --gold-muted: #a68b4b;
+  --gold-bg: rgba(212, 175, 106, 0.08);
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #c5c0b8;
+  --text-muted: #8e8880;
+
+  /* Semantic */
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+
+  /* Legacy aliases — every component inherits the new palette */
+  --bg: var(--black-page);
+  --bg-elevated: var(--black-card);
+  --surface: var(--black-card);
+  --surface-2: var(--black-card-hover);
+  --surface-3: var(--black-elevated);
+  --surface-inset: var(--black-page);
+  --border: var(--border-subtle);
+  --border-strong: #2e2e2c;
+  --border-gold: rgba(212, 175, 106, 0.28);
+
+  --text: var(--text-primary);
+  --text-faint: color-mix(in srgb, var(--text-muted) 82%, var(--black-page));
+
+  --brand: var(--gold-primary);
+  --brand-text: var(--gold-primary);
+  --brand-strong: var(--gold-bright);
+  --brand-hover: var(--gold-bright);
+  --brand-accent: var(--gold-primary);
+  --brand-soft: var(--gold-bg);
+  --brand-border: var(--border-gold);
+  --on-brand: var(--black-page);
+
+  --green: var(--success);
+  --green-soft: var(--success-bg);
+  --green-border: rgba(52, 211, 153, 0.25);
+  --red: var(--danger);
+  --red-soft: var(--danger-bg);
+  --red-border: rgba(248, 113, 113, 0.28);
+  --amber: var(--warning);
+  --amber-soft: var(--warning-bg);
+  --amber-border: rgba(251, 191, 36, 0.26);
+  --violet: var(--gold-muted);
+  --violet-soft: var(--gold-bg);
+  --info: var(--gold-muted);
+  --info-soft: var(--gold-bg);
+
+  --sidebar-bg: var(--black-page);
+  --brand-mark-bg: var(--black-elevated);
+  --brand-mark-fg: var(--gold-primary);
+  --topbar-bg: color-mix(in srgb, var(--black-page) 88%, transparent);
+  --nav-active-bg: var(--gold-bg);
+
+  --chart-grid: var(--black-elevated);
+  --chart-guide: rgba(212, 175, 106, 0.38);
+  --chart-line: var(--gold-primary);
+  --chart-area: rgba(212, 175, 106, 0.15);
+  --chart-area-opacity: 0.15;
+  --chart-point-ring: var(--black-card);
+  --tooltip-bg: var(--black-elevated);
+  --tooltip-text: var(--text-primary);
+  --tooltip-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  --row-hover: var(--black-card-hover);
+  --scrollbar: #2e2e2c;
+  --scrollbar-hover: #3a3a37;
+  --overlay: rgba(0, 0, 0, 0.72);
+  --card-shadow: none;
+
+  /* Theme-scoped component defaults */
+  --nav-text: var(--text-secondary);
+  --focus-outline: var(--gold-primary);
+  --btn-primary-bg: var(--text-primary);
+  --btn-primary-hover-bg: var(--gold-bright);
+  --btn-primary-text: var(--black-page);
+  --btn-primary-icon: var(--black-page);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-hover-bg: var(--black-elevated);
+  --btn-secondary-border: var(--border-strong);
+
+  /* Spacing — 4px scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* Radius — restrained, 6–12px */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-card: 16px;
+  --radius-full: 999px;
+
+  /* Typography */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.65;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.2px;
+  --tracking-tighter: -0.6px;
+  --tracking-wide: 0.4px;
+  --tracking-wider: 1.4px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 160ms;
+  --duration-slow: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* Layering */
+  --z-topbar: 30;
+  --z-overlay: 45;
+  --z-sidebar: 50;
+  --z-dialog: 100;
+  --z-toast: 120;
+  --z-skip-link: 200;
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --topbar-height: 68px;
+  --content-max: 1520px;
+
+  /* Elevation — minimal, solid surfaces */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 3px rgba(198, 165, 107, 0.24);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-display: "Manrope", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Black & Gold — light palette */
+:root[data-theme="light"] {
+  /* New-scheme tokens resolved for light surfaces */
+  --black-page: #faf9f6;
+  --black-card: #ffffff;
+  --black-card-hover: #fdfbf7;
+  --black-elevated: #f3efe8;
+  --border-subtle: #ede8df;
+  --gold-bright: #a68b4b;
+  --gold-primary: #8c7340;
+  --gold-muted: #8c7340;
+  --gold-bg: #f7f1df;
+  --gold-border: rgba(140, 115, 64, 0.3);
+  --text-primary: #1a1a18;
+  --text-secondary: #59554f;
+  --text-muted: #8a857d;
+  --success: #157347;
+  --success-bg: #e6f4eb;
+  --danger: #b42318;
+  --danger-bg: #feeceb;
+  --warning: #8a5a00;
+  --warning-bg: #fff3d6;
+
+  --bg: #faf9f6;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fdfbf7;
+  --surface-3: #f3efe8;
+  --surface-inset: #f7f4ee;
+  --border: #ede8df;
+  --border-strong: #ddd6c8;
+  --border-gold: rgba(140, 115, 64, 0.3);
+
+  --text: #1a1a18;
+  --text-secondary: #59554f;
+  --text-muted: #8a857d;
+  --text-faint: #8a857d;
+
+  --brand: #8c7340;
+  --brand-text: #8c7340;
+  --brand-strong: #8c7340;
+  --brand-hover: #8c7340;
+  --brand-accent: #a68b4b;
+  --brand-soft: #f7f1df;
+  --brand-border: rgba(140, 115, 64, 0.3);
+  --on-brand: #ffffff;
+
+  --green: #157347;
+  --green-soft: #e6f4eb;
+  --green-border: rgba(21, 115, 71, 0.25);
+  --red: #b42318;
+  --red-soft: #feeceb;
+  --red-border: rgba(180, 35, 24, 0.24);
+  --amber: #8a5a00;
+  --amber-soft: #fff3d6;
+  --amber-border: rgba(138, 90, 0, 0.24);
+  --violet: var(--gold-muted);
+  --violet-soft: var(--gold-bg);
+  --info: var(--gold-muted);
+  --info-soft: var(--gold-bg);
+
+  --sidebar-bg: #fdfcfa;
+  --brand-mark-bg: #1c1a16;
+  --brand-mark-fg: #d4af6a;
+  --topbar-bg: rgba(250, 249, 246, 0.92);
+  --nav-active-bg: #f7f1df;
+  --nav-text: #59554f;
+
+  --chart-grid: #ede8df;
+  --chart-guide: rgba(140, 115, 64, 0.42);
+  --chart-line: #8c7340;
+  --chart-area: rgba(140, 115, 64, 0.12);
+  --chart-area-opacity: 0.12;
+  --chart-point-ring: #ffffff;
+  --tooltip-bg: #ffffff;
+  --tooltip-text: #1a1a18;
+  --tooltip-shadow: 0 8px 24px rgba(26, 26, 24, 0.12);
+
+  --row-hover: #faf9f6;
+  --scrollbar: #d8d2c6;
+  --scrollbar-hover: #c3bcae;
+  --overlay: rgba(26, 26, 24, 0.4);
+  --card-shadow:
+    0 1px 2px rgba(26, 26, 24, 0.04),
+    0 8px 20px rgba(26, 26, 24, 0.04);
+
+  --shadow-xs: 0 1px 2px rgba(35, 31, 24, 0.06);
+  --shadow-sm: 0 2px 8px rgba(35, 31, 24, 0.07);
+  --shadow-md: 0 10px 28px rgba(35, 31, 24, 0.1);
+  --shadow-lg: 0 24px 60px rgba(35, 31, 24, 0.16);
+  --shadow-popover: 0 16px 40px rgba(35, 31, 24, 0.14);
+  --focus-ring: 0 0 0 3px rgba(140, 115, 64, 0.22);
+  --focus-outline: #8c7340;
+
+  --btn-primary-bg: #1a1a18;
+  --btn-primary-hover-bg: #000000;
+  --btn-primary-text: #ffffff;
+  --btn-primary-icon: #d4af6a;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-hover-bg: #f3efe8;
+  --btn-secondary-border: #ede8df;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+.sp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sp-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.sp-money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+}
+
+.sp-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1px;
+}
+
+.sp-brand-mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--radius-md);
+}
+
+.sp-brand-name {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+
+.sp-brand-accent {
+  color: var(--brand-text);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  font-feature-settings: "cv11" 1;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tighter);
+  line-height: var(--leading-tight);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border: 3px solid var(--bg);
+  border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+.sp-loading-icon {
+  color: var(--brand-text);
+  animation: sp-spin 1s linear infinite;
+}
+
+@keyframes sp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

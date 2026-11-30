@@ -1,0 +1,7 @@
+import { SetMetadata } from "@nestjs/common";
+import type { UserRole } from "./authenticated-user.js";
+
+export const ROLES_KEY = "SentinelPay:roles";
+
+export const Roles = (...roles:UserRole[]) =>
+    SetMetadata(ROLES_KEY, roles);

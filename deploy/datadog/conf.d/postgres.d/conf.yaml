@@ -1,0 +1,13 @@
+﻿init_config:
+
+instances:
+  - host: postgres
+    port: 5432
+    username: datadog
+    password: "%%env_DD_POSTGRES_PASSWORD%%"
+    dbname: sentinelpay
+    collect_activity_metrics: true
+    collect_database_size: true
+    tags:
+      - env:development
+      - service:sentinelpay-postgres

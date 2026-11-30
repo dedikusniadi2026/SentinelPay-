@@ -1,0 +1,22 @@
+{
+  "name": "sentinelpay",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @sentinelpay/web --filter @sentinelpay/api dev",
+    "dev:web": "pnpm --filter @sentinelpay/web dev",
+    "dev:api": "pnpm --filter @sentinelpay/api dev",
+    "build": "pnpm --recursive --if-present build",
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "lint": "pnpm --recursive --if-present lint",
+    "test": "pnpm --recursive --if-present test",
+  "worker:outbox": "pnpm --filter @sentinelpay/api worker:outbox",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:status": "docker compose ps"
+  }
+}

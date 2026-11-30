@@ -1,0 +1,155 @@
+x-api-common: &api-common
+  image: sentinelpay-api:local
+  build:
+    context: .
+    dockerfile: apps/api/Dockerfile
+  environment: &api-environment
+    NODE_ENV: production
+    API_PORT: "3000"
+    DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+    REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+    SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+    WEB_ORIGIN: ${WEB_ORIGIN:?WEB_ORIGIN is required}
+    PUBLIC_APP_URL: ${PUBLIC_APP_URL:?PUBLIC_APP_URL is required}
+    SMTP_URL: ${SMTP_URL:?SMTP_URL is required}
+    MAIL_FROM: ${MAIL_FROM:?MAIL_FROM is required}
+    TRUST_PROXY: "true"
+    ENABLE_API_DOCS: ${ENABLE_API_DOCS:-false}
+  restart: unless-stopped
+  networks:
+    - backend
+  healthcheck:
+    test:
+      - CMD
+      - node
+      - -e
+      - "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+    interval: 15s
+    timeout: 5s
+    retries: 5
+    start_period: 30s
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - sentinelpay-production-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    volumes:
+      - sentinelpay-production-redis:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep -q PONG'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - backend
+
+  migrate:
+    image: sentinelpay-api:local
+    environment: *api-environment
+    command:
+      - node
+      - apps/api/scripts/migrate.mjs
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend
+
+  api1:
+    <<: *api-common
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  api2:
+    <<: *api-common
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    image: sentinelpay-api:local
+    environment: *api-environment
+    command:
+      - node
+      - apps/api/scripts/outbox-worker.mjs
+      - --interval=5000
+    restart: unless-stopped
+    stop_grace_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - backend
+
+  nginx:
+    image: sentinelpay-gateway:local
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      api1:
+        condition: service_healthy
+      api2:
+        condition: service_healthy
+    networks:
+      - edge
+      - backend
+
+volumes:
+  sentinelpay-production-postgres:
+    name: sentinelpay-production-postgres
+  sentinelpay-production-redis:
+    name: sentinelpay-production-redis
+
+networks:
+  edge:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
